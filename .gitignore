@@ -1,0 +1,31 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Node / Frontend build artifacts
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Secrets & local runtime state
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated PDF reports & uploaded datasets
+nexus-ai-multimodal-developer/nexus-ai-multimodal-developer/reports/*.pdf
+nexus-ai-multimodal-developer/nexus-ai-multimodal-developer/data/raw/*
+!nexus-ai-multimodal-developer/nexus-ai-multimodal-developer/data/raw/.gitkeep
+nexus-ai-multimodal-developer/nexus-ai-multimodal-developer/models/checkpoints/*.pt
+nexus-ai-multimodal-developer/nexus-ai-multimodal-developer/models/checkpoints/*.pth
+
+# OS / Editor
+.DS_Store
+Thumbs.db

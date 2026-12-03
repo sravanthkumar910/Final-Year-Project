@@ -154,7 +154,7 @@ function Workspace({
   loading: boolean
   error: string | null
   setResult: (result: AnalysisResult) => void
-  handleAnalyze: (params: { image?: File | null; text?: string; audio?: File | null; video?: File | null }) => void
+  handleAnalyze: (params: { image?: File | null; text?: string; audio?: File | null; video?: File | null; document?: File | null }) => void
 }) {
   return (
     <main className="workspace">
@@ -162,13 +162,13 @@ function Workspace({
           <div>
             <p className="eyebrow accent-label">MULTIMODAL INTELLIGENCE LAB</p>
             <h2>Understand the signal<br /><em>between the inputs.</em></h2>
-            <p className="intro-copy">Combine image, text, audio, and video to inspect how each modality contributes to one reliable prediction.</p>
+            <p className="intro-copy">Combine image, text, audio, video, and document datasets to inspect how each modality contributes to one reliable prediction.</p>
             <div className="signal-summary-row">
               <span>Image</span>
               <span>Text</span>
               <span>Audio</span>
               <span>Video</span>
-              <span>OCR</span>
+              <span>Document</span>
               <span>Fusion</span>
             </div>
           </div>
@@ -222,7 +222,7 @@ function OverviewPage({ history, modelInfo }: { history: AnalysisResult[]; model
       <div className="overview-stats">
         <div><span>ANALYSIS RUNS</span><strong>{history.length}</strong><small>Recorded in workspace</small></div>
         <div><span>AVG. CONFIDENCE</span><strong>{averageConfidence}%</strong><small>Across available runs</small></div>
-        <div><span>MODALITIES USED</span><strong>{modalityCount || 0}/4</strong><small>Image, text, audio, video</small></div>
+        <div><span>MODALITIES USED</span><strong>{modalityCount || 0}/5</strong><small>Image, text, audio, video, doc</small></div>
       </div>
       <section className="overview-grid">
         <div className="content-block"><p className="eyebrow">THE PROBLEM</p><h3>One signal rarely tells the whole story.</h3><p>Real-world inputs arrive as a mixture of language, visual context, sound, and motion. Nexus aligns those sources in a shared embedding space so predictions can use complementary evidence instead of treating each input in isolation.</p></div>
@@ -274,7 +274,7 @@ function LandingPage() {
   ]
 
   const researchMetrics = [
-    { label: 'Supported modalities', value: '4', detail: 'Image, text, audio, and video' },
+    { label: 'Supported modalities', value: '5', detail: 'Image, text, audio, video, and document' },
     { label: 'Fusion approach', value: 'Adaptive', detail: 'Reliability-aware fusion over available modalities' },
     { label: 'Research workflow', value: 'End to end', detail: 'Analyze, inspect, train, and record experiments' },
     { label: 'Model status', value: 'Prototype', detail: 'Train on labeled data and validate independently' },

@@ -116,18 +116,24 @@ def _extract_pdf(raw: bytes) -> dict:
     text = ""
     num_pages = 0
     try:
-        import fitz  # PyMuPDF
-        doc = fitz.open(stream=raw, filetype="pdf")
-        num_pages = len(doc)
-        for page in doc:
-            text += page.get_text()
-        doc.close()
+        from pypdf import PdfReader
+        reader = PdfReader(io.BytesIO(raw))
+        num_pages = len(reader.pages)
+        text = "\n".join(page.extract_text() or "" for page in reader.pages)
     except Exception:
         try:
-            from pdfminer.high_level import extract_text as pdfminer_extract
-            text = pdfminer_extract(io.BytesIO(raw))
+            import fitz  # PyMuPDF
+            doc = fitz.open(stream=raw, filetype="pdf")
+            num_pages = len(doc)
+            for page in doc:
+                text += page.get_text()
+            doc.close()
         except Exception:
-            text = raw.decode("latin-1", errors="replace")[:4000]
+            try:
+                from pdfminer.high_level import extract_text as pdfminer_extract
+                text = pdfminer_extract(io.BytesIO(raw))
+            except Exception:
+                text = raw.decode("latin-1", errors="replace")[:4000]
     text = text.strip()
     return {
         "format": "pdf",
@@ -187,12 +193,11 @@ def preprocess_document(raw: bytes, filename: str = "document.txt") -> dict:
     try:
         encoder = _get_text_encoder()
         with torch.no_grad():
-            embedding = encoder.encode(encode_text)
+            embedding = encoder([encode_text]).detach().cpu()
     except Exception as exc:
         logger.warning("Document encoding failed: %s — using zero vector", exc)
-        from ml.encoders.text_encoder import TextEncoder
-        dim = getattr(TextEncoder, 'embed_dim', 768)
-        embedding = torch.zeros(1, dim)
+        from ml.encoders.text_encoder import TEXT_EMBED_DIM_FALLBACK
+        embedding = torch.zeros(1, TEXT_EMBED_DIM_FALLBACK)
 
     score = min(1.0, char_count / 2000.0) * 0.7 + 0.3
     quality = _quality_tensor(score)

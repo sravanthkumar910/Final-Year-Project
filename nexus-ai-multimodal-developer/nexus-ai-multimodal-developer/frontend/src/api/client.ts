@@ -1,8 +1,10 @@
 import axios from 'axios'
 import type { AnalysisResult, AskQueryResponse, CreateExperimentPayload, DatasetInventory, DatasetUploadResult, ModelInfo, PerformanceSummary, ResearchExperiment, TrainingRun } from '../types/api'
 
-const client = axios.create({ baseURL: '/api/v1' })
-const controlClient = axios.create({ baseURL: '/api' })
+const API_BASE = ((import.meta as any).env?.VITE_API_BASE_URL || '').replace(/\/+$/, '')
+
+const client = axios.create({ baseURL: `${API_BASE}/api/v1` })
+const controlClient = axios.create({ baseURL: `${API_BASE}/api` })
 
 export async function analyzeMultimodal(params: {
   image?: File | null
@@ -122,15 +124,15 @@ export async function fetchTrainingStatus(id: string): Promise<TrainingRun> {
 }
 
 export function reportDownloadUrl(id: string): string {
-  return `/api/v1/results/${id}/report`
+  return `${API_BASE}/api/v1/results/${id}/report`
 }
 
 export function reportTxtDownloadUrl(id: string): string {
-  return `/api/v1/results/${id}/export/txt`
+  return `${API_BASE}/api/v1/results/${id}/export/txt`
 }
 
 export function reportJsonDownloadUrl(id: string): string {
-  return `/api/v1/results/${id}/export/json`
+  return `${API_BASE}/api/v1/results/${id}/export/json`
 }
 
 export async function deleteResult(id: string): Promise<void> {
@@ -162,7 +164,8 @@ export async function fetchSampleManifest(): Promise<SampleScenario[]> {
 }
 
 export async function fetchSampleFile(url: string, filename: string): Promise<File> {
-  const resp = await axios.get(url, { responseType: 'blob' })
+  const targetUrl = url.startsWith('http') ? url : `${API_BASE}${url}`
+  const resp = await axios.get(targetUrl, { responseType: 'blob' })
   const contentType = resp.headers['content-type']
   return new File([resp.data], filename, {
     ...(typeof contentType === 'string' ? { type: contentType } : {}),

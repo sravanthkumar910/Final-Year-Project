@@ -1,0 +1,13 @@
+.git
+.gitignore
+**/.venv
+**/venv
+**/node_modules
+**/dist
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.env
+**/*.db
+**/reports/*.pdf
+**/project-structure.txt

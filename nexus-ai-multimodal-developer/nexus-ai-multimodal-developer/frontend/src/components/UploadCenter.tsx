@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { enhanceText } from '../api/client';
+import { enhanceText, fetchSampleFile, fetchSampleManifest } from '../api/client';
 
 interface Props {
   onAnalyze: (params: {
@@ -26,6 +26,8 @@ export default function UploadCenter({ onAnalyze, loading }: Props) {
     entities: Record<string, unknown>;
   } | null>(null);
   const [activePreset, setActivePreset] = useState<string>('cricket');
+  const [loadingPack, setLoadingPack] = useState(false);
+  const [packStatus, setPackStatus] = useState<string | null>(null);
   const docInputRef = useRef<HTMLInputElement>(null);
 
   const hasAnyInput = !!(image || audio || video || text.trim() || docFile);
@@ -34,6 +36,7 @@ export default function UploadCenter({ onAnalyze, loading }: Props) {
   function loadPreset(presetKey: string) {
     setActivePreset(presetKey);
     setEnhancedResult(null);
+    setPackStatus(null);
     if (presetKey === 'cricket') {
       setText(
         'Dhoni hit the ball with high precision as a helicopter shot, and was seen running between the stumps towards the crease to secure the score in the stadium, while the catch was missed in the outfield allowing the ball to clear the boundary for a decisive six.'
@@ -53,6 +56,49 @@ export default function UploadCenter({ onAnalyze, loading }: Props) {
     }
   }
 
+  async function loadFullSamplePack(presetKey: string = activePreset) {
+    setLoadingPack(true);
+    setPackStatus(null);
+    loadPreset(presetKey);
+    try {
+      const manifest = await fetchSampleManifest();
+      const scenario = manifest.find((s) => s.id === presetKey) || manifest[0];
+      if (!scenario) {
+        setPackStatus('Sample manifest is empty on server.');
+        return;
+      }
+      setActivePreset(scenario.id);
+      if (scenario.preset_text) {
+        setText(scenario.preset_text);
+      }
+
+      const imgEntry = scenario.files.find((f) => ['.png', '.jpg', '.jpeg'].includes(f.extension));
+      const audEntry = scenario.files.find((f) => ['.wav', '.mp3', '.m4a'].includes(f.extension));
+      const vidEntry = scenario.files.find((f) => ['.mp4', '.avi', '.mov'].includes(f.extension));
+      const docEntry =
+        scenario.files.find((f) => f.extension === '.csv') ||
+        scenario.files.find((f) => ['.json', '.jsonl', '.pdf'].includes(f.extension));
+
+      const [imgFile, audFile, vidFile, loadedDoc] = await Promise.all([
+        imgEntry ? fetchSampleFile(imgEntry.url, imgEntry.name) : Promise.resolve(null),
+        audEntry ? fetchSampleFile(audEntry.url, audEntry.name) : Promise.resolve(null),
+        vidEntry ? fetchSampleFile(vidEntry.url, vidEntry.name) : Promise.resolve(null),
+        docEntry ? fetchSampleFile(docEntry.url, docEntry.name) : Promise.resolve(null),
+      ]);
+
+      setImage(imgFile);
+      setAudio(audFile);
+      setVideo(vidFile);
+      setDocFile(loadedDoc);
+      const count = [imgFile, audFile, vidFile, loadedDoc, scenario.preset_text].filter(Boolean).length;
+      setPackStatus(`✓ Loaded ${count}/5 modalities for ${scenario.title}`);
+    } catch {
+      setPackStatus('Could not load sample pack — text preset loaded.');
+    } finally {
+      setLoadingPack(false);
+    }
+  }
+
   function clearAll() {
     setImage(null);
     setAudio(null);
@@ -60,6 +106,7 @@ export default function UploadCenter({ onAnalyze, loading }: Props) {
     setDocFile(null);
     setText('');
     setEnhancedResult(null);
+    setPackStatus(null);
   }
 
   async function handleEnhanceText() {
@@ -110,6 +157,25 @@ export default function UploadCenter({ onAnalyze, loading }: Props) {
               {emoji} {label}
             </button>
           ))}
+          <button
+            type="button"
+            disabled={loadingPack}
+            onClick={() => void loadFullSamplePack(activePreset)}
+            style={{
+              fontSize: '0.72rem',
+              padding: '0.26rem 0.65rem',
+              background: 'linear-gradient(135deg, rgba(16,185,129,0.22), rgba(59,130,246,0.22))',
+              border: '1px solid rgba(16,185,129,0.45)',
+              color: '#6ee7b7',
+              borderRadius: '6px',
+              cursor: loadingPack ? 'wait' : 'pointer',
+              fontWeight: 700,
+              letterSpacing: '0.02em',
+            }}
+            title="Fetch real Image, Audio, Video, Dataset & Text files for this scenario"
+          >
+            {loadingPack ? '⏳ Loading Pack...' : '⚡ Load Sample Pack'}
+          </button>
           {hasAnyInput && (
             <button
               type="button"
@@ -122,6 +188,24 @@ export default function UploadCenter({ onAnalyze, loading }: Props) {
           <span className="input-count">{activeCount}/5</span>
         </div>
       </div>
+
+      {packStatus && (
+        <div style={{
+          marginBottom: '0.6rem',
+          padding: '0.4rem 0.7rem',
+          borderRadius: '6px',
+          background: 'rgba(16, 185, 129, 0.1)',
+          border: '1px solid rgba(16, 185, 129, 0.3)',
+          color: '#6ee7b7',
+          fontSize: '0.74rem',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}>
+          <span>{packStatus}</span>
+          <button type="button" onClick={() => setPackStatus(null)} style={{ background: 'transparent', border: 'none', color: '#6ee7b7', cursor: 'pointer' }}>✕</button>
+        </div>
+      )}
 
       {/* Modality grid — 2×3 layout (last row spans) */}
       <div className="modality-grid">

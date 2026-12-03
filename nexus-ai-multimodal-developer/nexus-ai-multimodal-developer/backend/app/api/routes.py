@@ -72,13 +72,18 @@ async def _store_upload(upload: UploadFile, modality: str) -> dict:
     destination = UPLOADS_DIR / modality
     destination.mkdir(parents=True, exist_ok=True)
     stored_name = f"{uuid.uuid4()}{suffix}"
-    destination.joinpath(stored_name).write_bytes(data)
+    stored_file = destination.joinpath(stored_name)
+    stored_file.write_bytes(data)
+    try:
+        stored_rel_path = str(stored_file.relative_to(BASE_DIR))
+    except ValueError:
+        stored_rel_path = str(stored_file)
     return {
         "id": stored_name.rsplit(".", 1)[0],
         "filename": upload.filename,
         "modality": modality,
         "size_bytes": len(data),
-        "path": str(destination.joinpath(stored_name).relative_to(BASE_DIR)),
+        "path": stored_rel_path,
     }
 
 
@@ -480,10 +485,37 @@ def download_report(result_id: str, db: Session = Depends(get_session)):
     row = db.get(AnalysisResult, result_id)
     if not row:
         raise HTTPException(404, "Result not found.")
-    if not row.report_path:
-        raise HTTPException(404, "No report was generated for this result.")
+    report_path = Path(row.report_path) if row.report_path else None
+    if report_path is None or not report_path.is_file():
+        regenerated_payload = {
+            "prediction": row.prediction,
+            "confidence": row.confidence,
+            "class_probabilities": row.class_probabilities or {},
+            "available_modalities": row.available_modalities or [],
+            "missing_modalities": row.missing_modalities or [],
+            "reliability_scores": row.reliability_scores or {},
+            "fusion_weights": row.fusion_weights or {},
+            "modality_details": row.modality_details or {},
+            "input_evidence": row.input_evidence or [],
+            "overall_output": row.overall_output or "",
+            "combined_solution": row.combined_solution or "",
+            "synthesis": row.synthesis or {},
+            "evaluation_summary": row.evaluation_summary or {},
+            "quality_table": row.quality_table or [],
+            "recommendations": row.recommendations or [],
+            "output": row.output or {},
+            "processing_time_ms": row.processing_time_ms,
+            "device": row.device,
+            "encoder_backends": row.encoder_backends or {},
+            "model_note": row.model_note or "",
+            "timestamp": row.timestamp.isoformat() if row.timestamp else "",
+        }
+        regenerated = generate_pdf_report(row.id, regenerated_payload)
+        row.report_path = regenerated
+        db.commit()
+        report_path = Path(regenerated)
     return FileResponse(
-        row.report_path, media_type="application/pdf",
+        str(report_path), media_type="application/pdf",
         filename=f"nexus-ai-report-{result_id[:8]}.pdf",
     )
 
@@ -605,10 +637,11 @@ async def control_analyze_multimodal(
     text: str = Form(None),
     audio: UploadFile = File(None),
     video: UploadFile = File(None),
+    document: UploadFile = File(None),
     generate_report: bool = Form(True),
     db: Session = Depends(get_session),
 ):
-    return await analyze_multimodal(image, text, audio, video, generate_report, db)
+    return await analyze_multimodal(image, text, audio, video, document, generate_report, db)
 
 
 @control_router.get("/results/{result_id}")
@@ -798,7 +831,7 @@ def performance(db: Session = Depends(get_session)):
     results = db.query(AnalysisResult).all()
     if not results:
         return {"runs": 0, "average_confidence": 0, "average_latency_ms": 0, "modalities": {}}
-    modality_counts = {modality: 0 for modality in ("audio", "image", "text", "video")}
+    modality_counts = {modality: 0 for modality in ("audio", "image", "text", "video", "document")}
     for result in results:
         for modality in result.available_modalities or []:
             modality_counts[modality] = modality_counts.get(modality, 0) + 1

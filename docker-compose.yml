@@ -1,0 +1,30 @@
+services:
+  nexus-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${APP_PORT:-8080}:8000"
+    environment:
+      PORT: "8000"
+      SECRET_KEY: ${SECRET_KEY:-nexus-local-preview-secret-change-in-prod}
+      CORS_ORIGINS: ${CORS_ORIGINS:-*}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-200}
+      DEVICE: ${DEVICE:-auto}
+      NEXUS_GEMINI_API_KEY: ${NEXUS_GEMINI_API_KEY:-}
+      NEXUS_GEMINI_MODEL: ${NEXUS_GEMINI_MODEL:-gemini-1.5-flash}
+      NEXUS_LLM_BASE_URL: ${NEXUS_LLM_BASE_URL:-}
+      NEXUS_LLM_MODEL: ${NEXUS_LLM_MODEL:-}
+      NEXUS_LLM_API_KEY: ${NEXUS_LLM_API_KEY:-}
+    volumes:
+      - nexus_data:/app/data
+      - nexus_reports:/app/reports
+      - nexus_models:/app/models
+      - nexus_datasets:/app/datasets
+    restart: unless-stopped
+
+volumes:
+  nexus_data:
+  nexus_reports:
+  nexus_models:
+  nexus_datasets:

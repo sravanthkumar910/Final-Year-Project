@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: nexus-ai-multimodal
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: MAX_UPLOAD_MB
+        value: "200"
+      - key: DEVICE
+        value: "cpu"
+      - key: NEXUS_GEMINI_API_KEY
+        sync: false
+      - key: NEXUS_GEMINI_MODEL
+        value: "gemini-1.5-flash"

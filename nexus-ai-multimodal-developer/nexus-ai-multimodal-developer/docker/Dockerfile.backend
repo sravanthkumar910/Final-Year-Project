@@ -19,6 +19,7 @@ COPY ml ./ml
 COPY preprocessing ./preprocessing
 COPY training ./training
 COPY datasets ./datasets
+COPY sample_inputs ./sample_inputs
 
 ENV PYTHONPATH=/app
 ENV PYTHONDONTWRITEBYTECODE=1
@@ -32,4 +33,4 @@ RUN groupadd --system nexus \
 USER nexus
 EXPOSE 8000
 
-CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

@@ -51,6 +51,9 @@ class AudioEncoder(nn.Module):
     def _load_whisper(self):
         if self._whisper is not None:
             return self._whisper
+        if str(self._whisper_name).strip().lower() in {"", "none", "off", "disabled"}:
+            self._whisper = False
+            return self._whisper
         try:
             from transformers import pipeline
 
@@ -68,10 +71,13 @@ class AudioEncoder(nn.Module):
         if not whisper:
             return None, False
         try:
+            audio_16k = waveform
+            if sr != SAMPLE_RATE:
+                import librosa
+                audio_16k = librosa.resample(waveform, orig_sr=sr, target_sr=SAMPLE_RATE)
             result = whisper({
-                "array": waveform,
-                "sampling_rate": sr,
-                "stride": (len(waveform), 0, 0),
+                "array": audio_16k,
+                "sampling_rate": SAMPLE_RATE,
             })
             return result.get("text", "").strip(), True
         except Exception as exc:  # noqa: BLE001
