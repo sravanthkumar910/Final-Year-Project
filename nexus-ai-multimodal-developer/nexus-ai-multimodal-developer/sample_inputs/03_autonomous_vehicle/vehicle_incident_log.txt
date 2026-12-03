@@ -1,0 +1,1 @@
+Autonomous vehicle cruising at 45 km/h detected an unexpected pedestrian entering the zebra crossing, immediately triggering emergency ABS acoustic braking and controlled evasive deceleration to stop safely 1.8m before impact.

@@ -1,0 +1,11 @@
+{
+  "match_id": "ICC-2024-FINAL-001",
+  "venue": "Wankhede Stadium, Mumbai",
+  "batsman": "MS Dhoni",
+  "shot": "Helicopter Shot",
+  "exit_velocity_kmh": 146.2,
+  "boundary_clearance": true,
+  "six_distance_meters": 98.4,
+  "crowd_acoustics_decibels": 104.5,
+  "fielder_catch_missed": true
+}

@@ -1,0 +1,35 @@
+FROM python:3.11-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffmpeg libsndfile1 tesseract-ocr libgl1 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY backend/requirements.txt ./backend/requirements.txt
+COPY docker/torch-constraints.txt ./docker/torch-constraints.txt
+RUN pip install --no-cache-dir \
+    --index-url https://download.pytorch.org/whl/cpu \
+    --extra-index-url https://pypi.org/simple \
+    torch==2.5.1+cpu torchvision==0.20.1+cpu torchaudio==2.5.1+cpu \
+    && pip install --no-cache-dir -c docker/torch-constraints.txt -r backend/requirements.txt
+
+COPY backend ./backend
+COPY ml ./ml
+COPY preprocessing ./preprocessing
+COPY training ./training
+COPY datasets ./datasets
+
+ENV PYTHONPATH=/app
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+RUN groupadd --system nexus \
+    && useradd --system --gid nexus --home-dir /home/nexus --create-home nexus \
+    && mkdir -p /app/data /app/reports /app/models/checkpoints /app/datasets/raw \
+    && chown -R nexus:nexus /app /home/nexus
+
+USER nexus
+EXPOSE 8000
+
+CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]

@@ -1,0 +1,5 @@
+time_min,spo2_percent,heart_rate_bpm,blood_pressure_systolic,respiratory_rate_bpm,supplemental_o2_lpm,clinical_status
+0,88,118,142,28,0,Acute Respiratory Distress (Dyspnea)
+5,91,110,138,25,4,Oxygen Mask Initiated
+10,94,98,130,21,4,Stabilizing Gas Exchange
+15,96,88,124,18,2,Normal Hemodynamic Homeostasis

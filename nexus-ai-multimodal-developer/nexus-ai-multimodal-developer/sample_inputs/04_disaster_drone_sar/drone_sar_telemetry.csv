@@ -1,0 +1,4 @@
+zone_id,altitude_m,survivors_detected,gps_latitude,gps_longitude,water_depth_m,evacuation_status
+Sector-A,45.0,0,19.076,72.8777,3.4,Clear
+Sector-B (Rooftop),35.0,3,19.0785,72.8812,4.8,Survivors Verified (Thermal Beacon Confirmed)
+Sector-C,50.0,0,19.082,72.885,2.1,Navigable Path for Amphibious Boat

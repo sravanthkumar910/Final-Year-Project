@@ -1,0 +1,173 @@
+.dataset-upload-card,
+.dataset-inventory,
+.staged-files-section,
+.dataset-schema,
+.training-config,
+.training-run-panel,
+.modality-performance-card,
+.experiment-form,
+.experiment-log {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+}
+
+.dataset-upload-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, .75fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.dataset-upload-card h3,
+.dataset-section-heading h3 {
+  margin: 4px 0 8px;
+  font-size: 19px;
+}
+
+.dataset-upload-card p:not(.eyebrow),
+.dataset-schema p {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.dataset-upload-form { display: grid; gap: 12px; }
+.dataset-upload-form input[type="file"] { width: 100%; color: var(--text-secondary); font-size: 11px; }
+.selected-dataset,
+.dataset-empty,
+.experiment-empty { color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
+.dataset-type-chips { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 16px; }
+.dataset-type-chips span { padding: 5px 9px; border: 1px solid var(--border); color: var(--accent-blue2); border-radius: 999px; font-size: 10px; text-transform: capitalize; }
+.dataset-notice { padding: 12px 14px; margin: 16px 0; border: 1px solid rgba(16,185,129,.3); background: rgba(16,185,129,.08); color: #a7f3d0; border-radius: 9px; font-size: 12px; line-height: 1.5; }
+.dataset-inventory,
+.staged-files-section,
+.dataset-schema { margin-top: 18px; }
+.dataset-section-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
+.dataset-section-heading h3 { margin-bottom: 0; }
+.history-refresh { border: 1px solid var(--border); background: transparent; color: var(--accent-blue2); padding: 8px 11px; border-radius: 7px; cursor: pointer; font-size: 11px; }
+.history-refresh:hover:not(:disabled) { border-color: var(--accent-blue); background: rgba(59,130,246,.08); }
+.history-refresh:disabled { opacity: .5; cursor: wait; }
+.dataset-folder-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.dataset-folder { min-width: 0; display: grid; gap: 7px; padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: rgba(2,6,23,.4); }
+.dataset-folder-primary { border-color: rgba(59,130,246,.45); }
+.dataset-folder-icon { color: var(--accent-blue2); font-size: 17px; }
+.dataset-folder-name { color: var(--text-secondary); font-size: 11px; text-transform: capitalize; }
+.dataset-folder strong { font-size: 24px; }
+.dataset-folder small,
+.performance-total { color: var(--text-muted); font-size: 10px; }
+.staged-file-list { display: grid; }
+.staged-file-list article { display: grid; grid-template-columns: 52px minmax(0,1fr) auto; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--border); }
+.staged-file-list strong { overflow-wrap: anywhere; color: var(--text-primary); font-size: 11px; font-weight: 500; }
+.staged-file-list article > span:last-child { color: var(--text-muted); font-size: 10px; }
+.staged-file-icon { color: var(--accent-teal); font-size: 9px; letter-spacing: .1em; }
+.dataset-schema { border-left: 2px solid var(--accent-purple); }
+.dataset-schema code { color: var(--accent-blue2); }
+
+.performance-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.performance-stats article,
+.training-metric-grid > div { display: grid; gap: 8px; padding: 20px; border: 1px solid var(--border); background: var(--bg-card); border-radius: 11px; }
+.performance-stats article > span,
+.training-metric-grid span { color: var(--text-muted); font-size: 9px; letter-spacing: .12em; }
+.performance-stats article > strong { color: var(--accent-blue2); font-size: clamp(24px, 4vw, 36px); }
+.performance-stats article > small { color: var(--text-secondary); font-size: 10px; }
+.modality-bars { display: grid; gap: 18px; }
+.modality-bar-label { display: flex; justify-content: space-between; margin-bottom: 7px; color: var(--text-secondary); font-size: 11px; text-transform: capitalize; }
+.modality-bar-label strong { color: var(--text-primary); font-weight: 500; }
+.modality-bar-track,
+.training-progress { height: 7px; overflow: hidden; background: rgba(99,102,241,.13); border-radius: 99px; }
+.modality-bar-track span,
+.training-progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple)); border-radius: inherit; transition: width .3s ease; }
+
+.training-layout { display: grid; grid-template-columns: minmax(280px, .9fr) minmax(0, 1.1fr); gap: 18px; align-items: start; }
+.training-config,
+.training-run-panel { display: grid; gap: 16px; }
+.training-field,
+.experiment-field { display: grid; gap: 8px; color: var(--text-secondary); font-size: 11px; }
+.training-field input,
+.training-field select,
+.experiment-field input,
+.experiment-field select,
+.experiment-field textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  padding: 11px 12px;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.experiment-field textarea { resize: vertical; line-height: 1.55; }
+.training-field input:focus,
+.training-field select:focus,
+.experiment-field input:focus,
+.experiment-field select:focus,
+.experiment-field textarea:focus { outline: 1px solid var(--accent-blue); border-color: var(--accent-blue); }
+.training-field select option,
+.experiment-field select option { background: var(--bg-deep); }
+.training-number-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.training-note,
+.training-run-meta { margin: 0; color: var(--text-muted); font-size: 10px; line-height: 1.6; }
+.training-progress-heading { display: flex; justify-content: space-between; color: var(--text-secondary); font-size: 11px; }
+.training-progress-heading strong { color: var(--text-primary); }
+.training-run-panel .dataset-section-heading { margin-bottom: 2px; }
+.run-status,
+.experiment-status { padding: 5px 9px; border: 1px solid var(--border); border-radius: 999px; color: var(--accent-blue2); font-size: 9px; text-transform: uppercase; letter-spacing: .08em; }
+.status-completed,
+.experiment-status-completed { color: #6ee7b7; border-color: rgba(16,185,129,.3); background: rgba(16,185,129,.08); }
+.status-failed { color: #fca5a5; border-color: rgba(239,68,68,.3); background: rgba(239,68,68,.08); }
+.training-empty,
+.experiment-empty { padding: 24px 0; }
+.training-empty strong,
+.experiment-empty strong { color: var(--text-primary); }
+.training-empty p { color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
+.training-complete { display: grid; gap: 16px; padding-top: 12px; }
+.training-complete > strong { color: #6ee7b7; }
+.training-complete > p { color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
+.training-metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.training-metric-grid > div { padding: 12px; }
+.training-metric-grid strong { font-size: 18px; }
+.training-notice { margin-top: 18px; padding: 14px 16px; border: 1px solid rgba(245,158,11,.25); background: rgba(245,158,11,.06); color: var(--text-secondary); border-radius: 9px; font-size: 11px; line-height: 1.6; }
+.training-notice strong { color: #fcd34d; }
+
+.experiment-layout { display: grid; grid-template-columns: minmax(280px, .85fr) minmax(0, 1.15fr); gap: 18px; align-items: start; }
+.experiment-form { display: grid; gap: 14px; }
+.experiment-form .dataset-section-heading { margin-bottom: 0; }
+.experiment-field { line-height: 1.4; }
+.experiment-form .analyze-button { width: 100%; }
+.experiment-list { display: grid; gap: 12px; }
+.experiment-card { padding: 17px; border: 1px solid var(--border); border-radius: 10px; background: rgba(2,6,23,.38); }
+.experiment-card-heading { display: flex; justify-content: space-between; align-items: start; gap: 14px; margin-bottom: 18px; }
+.experiment-card-heading h4 { margin: 4px 0 0; font-size: 16px; }
+.experiment-card-actions { display: flex; align-items: center; gap: 8px; }
+.experiment-delete { border: 1px solid rgba(239,68,68,.25); background: transparent; color: #fca5a5; padding: 5px 8px; border-radius: 6px; cursor: pointer; font-size: 9px; }
+.experiment-delete:hover { border-color: rgba(239,68,68,.55); background: rgba(239,68,68,.08); }
+.experiment-card > p:not(.eyebrow) { margin: 5px 0 14px; color: var(--text-secondary); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.experiment-label { margin: 14px 0 0; color: var(--accent-blue2); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.experiment-id { display: block; padding-top: 12px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 9px; overflow-wrap: anywhere; }
+.experiment-status-planned { color: #fcd34d; border-color: rgba(245,158,11,.3); background: rgba(245,158,11,.06); }
+.experiment-empty .text-link { display: inline-block; margin-top: 10px; }
+.settings-action { margin-top: 24px; }
+.status-dot-offline { background: var(--neon-red); box-shadow: 0 0 0 3px rgba(239,68,68,.15), 0 0 8px rgba(239,68,68,.4); }
+
+@media (max-width: 1120px) {
+  .topbar { height: auto; min-height: 72px; flex-wrap: wrap; gap: 0 16px; padding-top: 12px; padding-bottom: 0; }
+  .main-nav { order: 3; flex-basis: 100%; width: 100%; margin: 0; gap: 18px; overflow-x: auto; }
+  .main-nav a { flex: 0 0 auto; padding: 15px 0 12px; }
+}
+
+@media (max-width: 850px) {
+  .dataset-folder-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .training-layout,
+  .experiment-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .dataset-upload-card { grid-template-columns: 1fr; }
+  .performance-stats { grid-template-columns: 1fr; }
+  .training-metric-grid { grid-template-columns: 1fr; }
+  .dataset-folder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

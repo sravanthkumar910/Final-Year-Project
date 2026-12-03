@@ -1,0 +1,6 @@
+timestamp_s,speed_kmh,deceleration_g,brake_pressure_bar,obstacle_distance_m,collision_risk
+0.0,45.0,0.05,0.0,32.0,Low
+0.4,43.5,0.22,35.0,28.5,Moderate (Crossing Detected)
+0.8,31.0,0.82,110.0,16.2,Critical (ABS Emergency Full Braking)
+1.2,12.0,0.78,105.0,6.4,High Deceleration
+1.6,0.0,0.0,80.0,1.8,"Safe Stop (Zero Impact, 1.8m clearance)"

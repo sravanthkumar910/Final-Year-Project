@@ -1,0 +1,6 @@
+ball_number,batsman,shot_type,exit_velocity_kmh,launch_angle_deg,distance_meters,outcome,stadium_section
+1,MS Dhoni,Defensive Block,62.4,8.2,12.5,Dot Ball,Pitch Center
+2,MS Dhoni,Cover Drive,118.5,14.1,48.0,Two Runs,Deep Extra Cover
+3,MS Dhoni,Helicopter Shot,146.2,34.8,98.4,Six (Maximum),Deep Mid-Wicket Boundary
+4,MS Dhoni,Flick to Leg,102.0,11.0,36.2,Single,Square Leg
+5,MS Dhoni,Upper Cut,128.4,28.5,78.0,Four Runs,Third Man
